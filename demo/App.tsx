@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { PdfPane } from '../src/index.js'
 
-const INITIAL_URL = 'https://example.com/report.pdf'
+const INITIAL_URL = '/sample.pdf'
 
 export function App() {
   const [url, setUrl] = useState(INITIAL_URL)
