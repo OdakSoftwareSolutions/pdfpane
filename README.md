@@ -2,8 +2,9 @@
 
 A customizable, reusable React component that displays a PDF from a URL.
 
-> **Early development.** pdfpane does not render PDF pages yet and is not on npm. Today the
-> component checks the URL and links to the file. The API below may change before `0.1.0`.
+> **Early development.** pdfpane does not render PDF pages yet and is not on npm. Today it downloads
+> and opens the PDF, handles errors and passwords, and shows the page count. The API below may
+> change before `0.1.0`.
 
 ## Usage
 
@@ -20,12 +21,63 @@ Works with React 18 and 19.
 
 ### Props
 
-| Prop     | Type                     | Description                                                             |
-| -------- | ------------------------ | ----------------------------------------------------------------------- |
-| `url`    | `string`                 | Address of the PDF: absolute, relative or a `blob:` URL. Required.      |
-| `labels` | `Partial<PdfPaneLabels>` | Replaces the built-in English texts: `viewer`, `openPdf`, `invalidUrl`. |
+| Prop              | Type                     | Description                                                                                                     |
+| ----------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `url`             | `string`                 | Address of the PDF: absolute, relative or a `blob:` URL. Required.                                              |
+| `httpHeaders`     | `Record<string, string>` | Extra request headers, for example `Authorization`. Hides the "Open PDF" link, because a link cannot send them. |
+| `withCredentials` | `boolean`                | Sends cookies with cross-origin requests.                                                                       |
+| `labels`          | `PdfPaneLabelOverrides`  | Replaces any of the built-in English texts, including `errors` by kind.                                         |
+| `workerSrc`       | `string`                 | Same-origin address of the PDF.js worker. See [Worker](#worker).                                                |
 
 `ref`, `className`, `style` and any other `<section>` attribute go to the root element.
+
+### Your own interface
+
+`usePdfDocument` does the loading without any markup. It cancels the download and frees the memory
+when the request changes or the component unmounts.
+
+```tsx
+import { usePdfDocument } from 'pdfpane'
+
+function PageCount({ url }: { url: string }) {
+  const { state, retry } = usePdfDocument(url)
+
+  switch (state.status) {
+    case 'loading':
+      return <p>Loading…</p>
+    case 'password':
+      return <button onClick={() => state.submitPassword('secret')}>Unlock</button>
+    case 'error':
+      return <button onClick={retry}>Failed: {state.error.kind}. Try again</button>
+    case 'ready':
+      return <p>{state.document.numPages} pages</p>
+  }
+}
+```
+
+`state.document` is a PDF.js `PDFDocumentProxy`. `state.error.kind` is one of:
+
+| Kind          | Meaning                                                                 |
+| ------------- | ----------------------------------------------------------------------- |
+| `invalid-url` | The URL is empty, malformed or uses an unsupported protocol             |
+| `not-found`   | The server answered 404 or 410                                          |
+| `forbidden`   | The server answered 401 or 403                                          |
+| `network`     | No readable answer: offline, unreachable server or missing CORS headers |
+| `invalid-pdf` | The file is not a readable PDF                                          |
+| `worker`      | The PDF.js worker could not be loaded                                   |
+| `unknown`     | Anything else. `state.error.cause` holds the original error             |
+
+### PDFs on another domain
+
+The browser only lets pdfpane read a PDF from another domain if that server allows it with CORS
+headers such as `Access-Control-Allow-Origin`. If you cannot change the server, serve the file
+through your own backend and pass that address as `url`.
+
+### Worker
+
+PDF.js parses files in a web worker. Vite and Next.js (Turbopack and webpack) bundle it without any
+setup. If your setup does not, copy `pdfjs-dist/build/pdf.worker.min.mjs` to your own site and pass
+its address as `workerSrc`. It has to come from the same `pdfjs-dist` version that pdfpane uses.
 
 ### Theming
 
@@ -45,9 +97,8 @@ always wins.
 
 ## Roadmap
 
-- **0.1.0:** page rendering with [PDF.js](https://mozilla.github.io/pdf.js/), loading and error
-  states, request headers and credentials, page navigation, zoom, text selection, links, download,
-  replaceable parts and hooks
+- **0.1.0:** page rendering with [PDF.js](https://mozilla.github.io/pdf.js/), page navigation, zoom,
+  text selection, links, download and replaceable parts
 - **0.2.0:** search, thumbnails, rotation, printing and fullscreen
 
 Annotations, form filling and signatures are out of scope.

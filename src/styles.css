@@ -9,7 +9,9 @@
 
   box-sizing: border-box;
   display: grid;
-  place-items: center;
+  align-content: center;
+  justify-items: center;
+  gap: 0.75rem;
   min-height: 12rem;
   padding: 1rem;
   overflow: auto;
@@ -28,12 +30,50 @@
   text-decoration-thickness: 2px;
 }
 
-:where(.pdfpane-link:focus-visible) {
+:where(.pdfpane-link, .pdfpane-button, .pdfpane-input):where(:focus-visible) {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 
-:where(.pdfpane-error) {
+:where(.pdfpane-message, .pdfpane-error) {
+  max-width: 32rem;
   margin: 0;
+  text-align: center;
+}
+
+:where(.pdfpane-error) {
   color: var(--pdfpane-error);
+}
+
+:where(.pdfpane-progress) {
+  width: min(16rem, 100%);
+  accent-color: var(--pdfpane-accent);
+}
+
+:where(.pdfpane-password) {
+  display: grid;
+  gap: 0.5rem;
+  width: min(18rem, 100%);
+}
+
+:where(.pdfpane-input, .pdfpane-button) {
+  box-sizing: border-box;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: calc(var(--pdfpane-radius) / 2);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+:where(.pdfpane-button) {
+  border-color: var(--pdfpane-accent);
+  color: var(--pdfpane-accent);
+  cursor: pointer;
+}
+
+:where(.pdfpane-button:hover) {
+  background: var(--pdfpane-accent);
+  color: var(--pdfpane-background);
 }
