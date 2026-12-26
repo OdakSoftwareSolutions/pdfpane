@@ -2,15 +2,12 @@ import { defineConfig, devices } from '@playwright/test'
 
 const PORT = 4317
 const BASE_URL = `http://localhost:${PORT}`
-const isCI = Boolean(process.env.CI)
 
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
-  forbidOnly: isCI,
-  retries: isCI ? 1 : 0,
-  reporter: isCI ? [['github'], ['html', { open: 'never' }]] : 'list',
-  use: { baseURL: BASE_URL, trace: 'on-first-retry' },
+  reporter: 'list',
+  use: { baseURL: BASE_URL, trace: 'retain-on-failure' },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
@@ -19,6 +16,6 @@ export default defineConfig({
   webServer: {
     command: `npm run dev -- --port ${PORT} --strictPort`,
     url: BASE_URL,
-    reuseExistingServer: !isCI,
+    reuseExistingServer: true,
   },
 })
