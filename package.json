@@ -1,0 +1,76 @@
+{
+  "name": "pdfpane",
+  "version": "0.0.0",
+  "description": "A customizable, reusable React component that displays a PDF from a URL.",
+  "keywords": [
+    "react",
+    "pdf",
+    "pdf-viewer",
+    "react-component",
+    "viewer"
+  ],
+  "license": "MIT",
+  "author": "Faruk Çakal",
+  "homepage": "https://github.com/OdakSoftwareSolutions/pdfpane#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OdakSoftwareSolutions/pdfpane.git"
+  },
+  "bugs": "https://github.com/OdakSoftwareSolutions/pdfpane/issues",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite demo",
+    "build": "vite build && tsc -p tsconfig.build.json && npm run build:css",
+    "build:css": "node -e \"fs.copyFileSync('src/styles.css', 'dist/styles.css')\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^29.1.1",
+    "oxlint": "^1.99.0",
+    "prettier": "^3.10.3",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

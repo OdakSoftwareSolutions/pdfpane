@@ -1,0 +1,39 @@
+/* :where() keeps specificity at zero, so any class of yours overrides these rules. */
+:where(.pdfpane) {
+  --pdfpane-background: #e4e7ea;
+  --pdfpane-text: #1c2024;
+  --pdfpane-accent: #0b5cad;
+  --pdfpane-error: #a3211b;
+  --pdfpane-radius: 6px;
+  --pdfpane-font: inherit;
+
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  padding: 1rem;
+  overflow: auto;
+  border-radius: var(--pdfpane-radius);
+  background: var(--pdfpane-background);
+  color: var(--pdfpane-text);
+  font-family: var(--pdfpane-font);
+}
+
+:where(.pdfpane-link) {
+  color: var(--pdfpane-accent);
+  text-underline-offset: 0.2em;
+}
+
+:where(.pdfpane-link:hover) {
+  text-decoration-thickness: 2px;
+}
+
+:where(.pdfpane-link:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+:where(.pdfpane-error) {
+  margin: 0;
+  color: var(--pdfpane-error);
+}
