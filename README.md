@@ -2,12 +2,19 @@
 
 A customizable, reusable React component that displays a PDF from a URL.
 
-> **Early development.** pdfpane is not on npm yet, and the API below may change before `0.1.0`.
+> **Alpha.** The API below may change before `0.1.0`. Page navigation, zoom and download buttons are
+> not there yet. See the [roadmap](#roadmap).
 
 - Sharp pages that fit the available width
 - Selectable text and working links
 - Only the pages in view are drawn, so long files stay light
 - Progress, error and password screens
+
+## Install
+
+```bash
+npm install pdfpane@alpha
+```
 
 ## Usage
 
