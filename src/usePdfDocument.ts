@@ -18,19 +18,25 @@ const LOADING: PdfDocumentState = { status: 'loading', progress: null }
  */
 export function usePdfDocument(
   url: string,
-  { httpHeaders, withCredentials, workerSrc }: UsePdfDocumentOptions = {},
+  { httpHeaders, withCredentials, workerSrc, assetsUrl }: UsePdfDocumentOptions = {},
 ): UsePdfDocumentResult {
   const [attempt, setAttempt] = useState(0)
   const [latest, setLatest] = useState<{ loadKey: string; state: PdfDocumentState } | null>(null)
 
   // Compared by value: callers usually pass a new `httpHeaders` object on every render.
-  const requestKey = JSON.stringify({ url, httpHeaders, withCredentials, workerSrc })
+  const requestKey = JSON.stringify({ url, httpHeaders, withCredentials, workerSrc, assetsUrl })
   const loadKey = `${attempt}:${requestKey}`
 
-  useEffect(
-    () => loadPdf(JSON.parse(requestKey) as PdfRequest, (state) => setLatest({ loadKey, state })),
-    [loadKey, requestKey],
-  )
+  useEffect(() => {
+    const cancel = loadPdf(JSON.parse(requestKey) as PdfRequest, (state) =>
+      setLatest({ loadKey, state }),
+    )
+    return () => {
+      cancel()
+      // The document is gone now, and the same key may come back before another state arrives.
+      setLatest(null)
+    }
+  }, [loadKey, requestKey])
 
   const retry = useCallback(() => setAttempt((count) => count + 1), [])
 

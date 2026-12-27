@@ -11,6 +11,21 @@ export interface PdfRequest {
   withCredentials?: boolean | undefined
   /** Same-origin address of the PDF.js worker, for setups that cannot bundle it. */
   workerSrc?: string | undefined
+  /** Address of a copy of the `cmaps`, `iccs`, `standard_fonts` and `wasm` folders of PDF.js. */
+  assetsUrl?: string | undefined
+}
+
+/** Absolute, because the worker would resolve a relative address against its own. */
+function assetOptions(assetsUrl: string | undefined) {
+  if (!assetsUrl) return {}
+  const base = new URL(assetsUrl.replace(/\/*$/, '/'), window.location.href)
+  const folder = (name: string) => new URL(`${name}/`, base).href
+  return {
+    cMapUrl: folder('cmaps'),
+    iccUrl: folder('iccs'),
+    standardFontDataUrl: folder('standard_fonts'),
+    wasmUrl: folder('wasm'),
+  }
 }
 
 function createWorker(workerSrc: string | undefined): Worker {
@@ -64,7 +79,7 @@ export function loadPdf(
   }
 
   const start = async () => {
-    const { url, httpHeaders, withCredentials = false, workerSrc } = request
+    const { url, httpHeaders, withCredentials = false, workerSrc, assetsUrl } = request
     if (!isPdfUrlAllowed(url)) throw new PdfLoadError('invalid-url')
 
     const { getDocument, PasswordResponses, PDFWorker } = await import('pdfjs-dist')
@@ -73,7 +88,13 @@ export function loadPdf(
     const port = createWorker(workerSrc)
     const workerFailure = rejectOnWorkerFailure(port)
     const worker = PDFWorker.create({ port })
-    const task = getDocument({ url, withCredentials, worker, ...(httpHeaders && { httpHeaders }) })
+    const task = getDocument({
+      url,
+      withCredentials,
+      worker,
+      ...(httpHeaders && { httpHeaders }),
+      ...assetOptions(assetsUrl),
+    })
     cleanUp = () =>
       void release(task, () => {
         worker.destroy()

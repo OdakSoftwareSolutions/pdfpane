@@ -2,9 +2,19 @@
 
 A customizable, reusable React component that displays a PDF from a URL.
 
-> **Early development.** pdfpane does not render PDF pages yet and is not on npm. Today it downloads
-> and opens the PDF, handles errors and passwords, and shows the page count. The API below may
-> change before `0.1.0`.
+> **Alpha.** The API below may change before `0.1.0`. Page navigation, zoom and download buttons are
+> not there yet. See the [roadmap](#roadmap).
+
+- Sharp pages that fit the available width
+- Selectable text and working links
+- Only the pages in view are drawn, so long files stay light
+- Progress, error and password screens
+
+## Install
+
+```bash
+npm install pdfpane@alpha
+```
 
 ## Usage
 
@@ -17,7 +27,8 @@ export function Invoice() {
 }
 ```
 
-Works with React 18 and 19.
+Works with React 18 and 19. The pages scroll inside the viewer, so give it a height. Without one it
+grows up to the height of the window.
 
 ### Props
 
@@ -28,6 +39,7 @@ Works with React 18 and 19.
 | `withCredentials` | `boolean`                | Sends cookies with cross-origin requests.                                                                       |
 | `labels`          | `PdfPaneLabelOverrides`  | Replaces any of the built-in English texts, including `errors` by kind.                                         |
 | `workerSrc`       | `string`                 | Same-origin address of the PDF.js worker. See [Worker](#worker).                                                |
+| `assetsUrl`       | `string`                 | Address of the extra PDF.js files. See [Extra files](#extra-files).                                             |
 
 `ref`, `className`, `style` and any other `<section>` attribute go to the root element.
 
@@ -79,6 +91,17 @@ PDF.js parses files in a web worker. Vite and Next.js (Turbopack and webpack) bu
 setup. If your setup does not, copy `pdfjs-dist/build/pdf.worker.min.mjs` to your own site and pass
 its address as `workerSrc`. It has to come from the same `pdfjs-dist` version that pdfpane uses.
 
+### Extra files
+
+Most PDFs need nothing else. PDF.js uses extra files for some scanned images (JPEG 2000 and JBIG2),
+some color profiles, and Chinese, Japanese and Korean text whose fonts are not in the PDF. To
+support those, copy the `cmaps`, `iccs`, `standard_fonts` and `wasm` folders of `pdfjs-dist` to your
+site, for example to `public/pdfjs`, and pass their address:
+
+```tsx
+<PdfPane url="/scan.pdf" assetsUrl="/pdfjs" />
+```
+
 ### Theming
 
 Set the CSS variables on your own class. The built-in rules have zero specificity, so your class
@@ -91,14 +114,14 @@ always wins.
   --pdfpane-accent: #8ec5ff;
   --pdfpane-error: #ff9d96;
   --pdfpane-radius: 0;
+  --pdfpane-page-shadow: none;
   --pdfpane-font: Georgia, serif;
 }
 ```
 
 ## Roadmap
 
-- **0.1.0:** page rendering with [PDF.js](https://mozilla.github.io/pdf.js/), page navigation, zoom,
-  text selection, links, download and replaceable parts
+- **0.1.0:** page navigation, zoom, download and replaceable parts
 - **0.2.0:** search, thumbnails, rotation, printing and fullscreen
 
 Annotations, form filling and signatures are out of scope.

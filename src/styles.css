@@ -2,23 +2,43 @@
 :where(.pdfpane) {
   --pdfpane-background: #e4e7ea;
   --pdfpane-text: #1c2024;
+  --pdfpane-page-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
   --pdfpane-accent: #0b5cad;
   --pdfpane-error: #a3211b;
   --pdfpane-radius: 6px;
   --pdfpane-font: inherit;
 
   box-sizing: border-box;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 0.75rem;
+  display: flex;
+  flex-direction: column;
   min-height: 12rem;
-  padding: 1rem;
-  overflow: auto;
+  /* Keeps the page list scrolling inside the viewer when no height is set. */
+  max-height: 100vh;
+  overflow: hidden;
   border-radius: var(--pdfpane-radius);
   background: var(--pdfpane-background);
   color: var(--pdfpane-text);
   font-family: var(--pdfpane-font);
+}
+
+:where(.pdfpane-status) {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  overflow: auto;
+}
+
+:where(.pdfpane-bar) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 }
 
 :where(.pdfpane-link) {
@@ -30,7 +50,7 @@
   text-decoration-thickness: 2px;
 }
 
-:where(.pdfpane-link, .pdfpane-button, .pdfpane-input):where(:focus-visible) {
+:where(.pdfpane-link, .pdfpane-button, .pdfpane-input, .pdfpane-page-link):where(:focus-visible) {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
@@ -76,4 +96,140 @@
 :where(.pdfpane-button:hover) {
   background: var(--pdfpane-accent);
   color: var(--pdfpane-background);
+}
+
+:where(.pdfpane-pages) {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+:where(.pdfpane-pages:focus-visible) {
+  outline: 2px solid var(--pdfpane-accent);
+  outline-offset: -2px;
+}
+
+:where(.pdfpane-pages-inner) {
+  position: relative;
+}
+
+:where(.pdfpane-slot) {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* Pages stay white in dark themes, because the drawing expects white paper. */
+:where(.pdfpane-page) {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  background: #fff;
+  color: #1c2024;
+  box-shadow: var(--pdfpane-page-shadow);
+}
+
+:where(.pdfpane-page-error) {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 1rem;
+}
+
+:where(.pdfpane-canvas, .pdfpane-canvas canvas) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+:where(.pdfpane-page-link) {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+:where(.pdfpane-page-link:hover) {
+  background: color-mix(in srgb, var(--pdfpane-accent) 18%, transparent);
+}
+
+/*
+ * Text layer. The layout rules are adapted from PDF.js (Apache-2.0), whose TextLayer sets the
+ * variables. They are not meant to be themed, so they keep their normal specificity.
+ */
+.pdfpane-text {
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: clip;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-align: initial;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+}
+
+.pdfpane-text[data-main-rotation='90'] {
+  transform: rotate(90deg) translateY(-100%);
+}
+
+.pdfpane-text[data-main-rotation='180'] {
+  transform: rotate(180deg) translate(-100%, -100%);
+}
+
+.pdfpane-text[data-main-rotation='270'] {
+  transform: rotate(270deg) translateX(-100%);
+}
+
+.pdfpane-text :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+}
+
+.pdfpane-text > span {
+  --font-height: 0;
+  --scale-x: 1;
+  --rotate: 0deg;
+
+  z-index: 1;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.pdfpane-text ::selection {
+  background: color-mix(in srgb, AccentColor, transparent 50%);
+  color: transparent;
+}
+
+.pdfpane-text br::selection {
+  background: transparent;
+}
+
+.pdfpane-text-end {
+  position: absolute;
+  inset: 100% 0 0;
+  cursor: default;
+  user-select: none;
+}
+
+.pdfpane-text:active .pdfpane-text-end {
+  top: 0;
 }

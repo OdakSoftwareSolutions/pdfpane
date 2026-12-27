@@ -10,30 +10,30 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
 4 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources <</Font <</F1 3 0 R>>>> /Contents 5 0 R /Annots [<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [72 670 330 690] /A << /S /URI /URI (https://mozilla.github.io/pdf.js/) >> >> << /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [72 646 330 666] /Dest [8 0 R /Fit] >>] >>
 endobj
 5 0 obj
-<< /Length 45 >>
+<< /Length 181 >>
 stream
-BT /F1 32 Tf 72 720 Td (pdfpane sample) Tj ET
+BT /F1 32 Tf 72 720 Td (pdfpane sample) Tj /F1 14 Tf 0 -20 Td 0 -24 Td (Rendered with PDF.js) Tj 0 -24 Td (Jump to the rotated page) Tj 0 -24 Td (Select this text to copy it.) Tj ET
 endstream
 endobj
 6 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources <</Font <</F1 3 0 R>>>> /Contents 7 0 R  >>
 endobj
 7 0 obj
-<< /Length 42 >>
+<< /Length 114 >>
 stream
-BT /F1 32 Tf 72 720 Td (Second page) Tj ET
+BT /F1 32 Tf 72 473 Td (Landscape page) Tj /F1 14 Tf 0 -20 Td 0 -24 Td (This page is wider than the others.) Tj ET
 endstream
 endobj
 8 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources <</Font <</F1 3 0 R>>>> /Contents 9 0 R /Rotate 90 >>
 endobj
 9 0 obj
-<< /Length 41 >>
+<< /Length 118 >>
 stream
-BT /F1 32 Tf 72 720 Td (Third page) Tj ET
+BT /F1 32 Tf 72 720 Td (Rotated page) Tj /F1 14 Tf 0 -20 Td 0 -24 Td (Stored sideways and turned by the viewer.) Tj ET
 endstream
 endobj
 xref
@@ -43,13 +43,13 @@ xref
 0000000064 00000 n 
 0000000133 00000 n 
 0000000203 00000 n 
-0000000329 00000 n 
-0000000424 00000 n 
-0000000550 00000 n 
-0000000642 00000 n 
-0000000768 00000 n 
+0000000558 00000 n 
+0000000790 00000 n 
+0000000913 00000 n 
+0000001078 00000 n 
+0000001211 00000 n 
 trailer
 << /Size 10 /Root 1 0 R /ID [<d0302a6075b8af76987918743294b008> <d0302a6075b8af76987918743294b008>] >>
 startxref
-859
+1380
 %%EOF

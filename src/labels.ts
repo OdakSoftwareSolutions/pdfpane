@@ -7,6 +7,12 @@ export interface PdfPaneLabels {
   openPdf: string
   loading: string
   pageCount: (count: number) => string
+  /** Accessible name of the scrollable page list. */
+  pages: string
+  /** Accessible name of one page. */
+  page: (pageNumber: number, count: number) => string
+  goToPage: (pageNumber: number) => string
+  pageError: string
   retry: string
   passwordPrompt: string
   password: string
@@ -25,6 +31,10 @@ const DEFAULT_LABELS: Readonly<PdfPaneLabels> = {
   openPdf: 'Open PDF',
   loading: 'Loading PDF…',
   pageCount: (count) => (count === 1 ? '1 page' : `${count} pages`),
+  pages: 'Pages',
+  page: (pageNumber, count) => `Page ${pageNumber} of ${count}`,
+  goToPage: (pageNumber) => `Go to page ${pageNumber}`,
+  pageError: 'This page could not be displayed.',
   retry: 'Try again',
   passwordPrompt: 'This PDF is protected with a password.',
   password: 'Password',

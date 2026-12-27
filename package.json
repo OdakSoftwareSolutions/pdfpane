@@ -1,6 +1,6 @@
 {
   "name": "pdfpane",
-  "version": "0.0.0",
+  "version": "0.1.0-alpha.0",
   "description": "A customizable, reusable React component that displays a PDF from a URL.",
   "keywords": [
     "react",
@@ -75,6 +75,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@tanstack/react-virtual": "^3.15.4",
     "pdfjs-dist": "6.5.438"
   }
 }
