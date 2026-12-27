@@ -27,6 +27,8 @@ vi.mock('./lib/loadPdf.js', () => ({
   },
 }))
 
+vi.mock('./pages/PdfPages.js', () => ({ PdfPages: () => <div data-testid="pages" /> }))
+
 const PDF_URL = 'https://example.com/report.pdf'
 
 function emit(state: PdfDocumentState) {
@@ -61,6 +63,7 @@ describe('PdfPane', () => {
     emit(ready(3))
     expect(screen.getByRole('status')).toHaveTextContent('3 pages')
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
+    expect(screen.getByTestId('pages')).toBeInTheDocument()
   })
 
   test.each<[PdfLoadErrorKind, string]>([
@@ -123,6 +126,17 @@ describe('PdfPane', () => {
 
     unmount()
     expect(loads[1]?.cancel).toHaveBeenCalledOnce()
+  })
+
+  test('does not show a freed document after switching away and back', () => {
+    const { rerender } = render(<PdfPane url={PDF_URL} />)
+    emit(ready(3))
+
+    rerender(<PdfPane url="/slow.pdf" />)
+    rerender(<PdfPane url={PDF_URL} />)
+
+    expect(loads).toHaveLength(3)
+    expect(screen.getByRole('status')).toHaveTextContent('Loading PDF')
   })
 
   test('reloads only when the request really changes', () => {

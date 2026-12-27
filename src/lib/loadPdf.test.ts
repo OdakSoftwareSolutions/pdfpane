@@ -80,6 +80,22 @@ describe('loadPdf', () => {
     )
   })
 
+  test.each(['/pdfjs', '/pdfjs/'])('points the worker at the assets in %s', async (assetsUrl) => {
+    fakeTask()
+    start({ ...REQUEST, assetsUrl })
+    await untilRequested()
+
+    const base = `${window.location.origin}/pdfjs`
+    expect(pdfjs.getDocument).toHaveBeenCalledWith(
+      expect.objectContaining({
+        cMapUrl: `${base}/cmaps/`,
+        iccUrl: `${base}/iccs/`,
+        standardFontDataUrl: `${base}/standard_fonts/`,
+        wasmUrl: `${base}/wasm/`,
+      }),
+    )
+  })
+
   test('asks for a password and flags a wrong one', async () => {
     const { task } = fakeTask()
     const { states } = start()
